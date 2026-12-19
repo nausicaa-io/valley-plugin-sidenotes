@@ -226,7 +226,7 @@ limit: 10`}]};var Ts=/^([A-Za-z][\w./-]*)\s*[:=]\s*(.*)$/,_s=/^-\s+(.*)$/,Os=/^[
   border: none;
   border-radius: var(--radius-sm);
   background: var(--accent-color);
-  color: #fff;
+  color: var(--accent-button-text, #fff);
   font: inherit;
   font-size: var(--small-font-size);
   cursor: pointer;
@@ -495,15 +495,12 @@ limit: 10`}]};var Ts=/^([A-Za-z][\w./-]*)\s*[:=]\s*(.*)$/,_s=/^-\s+(.*)$/,Os=/^[
 
 .sidenote-markdown.markdown-body li.task-list-item input[type='checkbox']:checked {
   background: var(--accent-color);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.3 6.5 11 12.5 5' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: 0.7em 0.7em;
   border-color: var(--accent-color);
 }
 
 .sidenote-markdown.markdown-body li.task-list-item input[type='checkbox']:checked::after {
-  content: none;
+  border-color: var(--accent-button-text, #fff);
+  transform: translateY(-0.06em) rotate(-45deg) scale(1);
 }
 
 .sidenote-markdown.markdown-body li.task-list-item[data-task='x'],
