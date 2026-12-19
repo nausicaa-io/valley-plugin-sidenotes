@@ -1,0 +1,89 @@
+{
+  "realm": "preview",
+  "viewport": {
+    "width": 1600,
+    "height": 1000,
+    "deviceScaleFactor": 1
+  },
+  "themes": [
+    "dark",
+    "light"
+  ],
+  "shots": [
+    {
+      "name": "notes",
+      "alt": "A design brief with its SideNotes in the right sidebar: notes on headings, lines and passages, with tags, flags and a checklist",
+      "steps": [
+        "key:Escape",
+        "cmd:file:open|{\"path\":\"Research/Kiosk design brief.md\"}",
+        "right:sideNotes",
+        "close:right",
+        "drag:.right-sidebar-resizer|1120",
+        "wait:2500",
+        "peval:sideNotes|(()=>{const b=document.querySelector('button.sidenote-icon-btn.active[aria-label=\"Aware mode\"]');if(b)b.click();return !!b})()|right_sidebar",
+        "click:sideNotes|.panel-title||right_sidebar",
+        "wait:500"
+      ]
+    },
+    {
+      "name": "pdf",
+      "alt": "A field study PDF on page 2 with Aware mode on: the panel shows only the three notes anchored to passages on that page",
+      "steps": [
+        "key:Escape",
+        "cmd:file:open|{\"path\":\"Research/Wayfinding field study.pdf\"}",
+        "right:sideNotes",
+        "close:right",
+        "drag:.right-sidebar-resizer|1120",
+        "wait:2500",
+        "eval:(()=>{const e=document.querySelector('.pdf-scroll');if(!e)return null;e.scrollTop=e.scrollHeight/4+8;return e.scrollTop})()",
+        "wait:1500",
+        "peval:sideNotes|(()=>{const b=document.querySelector('button.sidenote-icon-btn.active[aria-label=\"Aware mode\"]');if(b)b.click();return !!b})()|right_sidebar",
+        "peval:sideNotes|(()=>{const b=document.querySelector('button.sidenote-icon-btn[aria-label=\"Aware mode\"]:not(.active)');if(b)b.click();return !!b})()|right_sidebar",
+        "wait:1500",
+        "click:sideNotes|.panel-title||right_sidebar",
+        "wait:500"
+      ]
+    },
+    {
+      "name": "video",
+      "alt": "A usability session recording paused at 1:43 with its time-stamped SideNotes listed beside it",
+      "steps": [
+        "key:Escape",
+        "cmd:file:open|{\"path\":\"Research/Kiosk session 3.mp4\"}",
+        "right:sideNotes",
+        "close:right",
+        "drag:.right-sidebar-resizer|1120",
+        "wait:2500",
+        "peval:sideNotes|(()=>{const b=document.querySelector('button.sidenote-icon-btn.active[aria-label=\"Aware mode\"]');if(b)b.click();return !!b})()|right_sidebar",
+        "eval:(()=>{const i=document.querySelector('.asset-video-timeline');if(!i)return null;Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,'103');i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));return i.value})()",
+        "wait:2500",
+        "click:sideNotes|.panel-title||right_sidebar",
+        "wait:500"
+      ]
+    },
+    {
+      "name": "flagged",
+      "alt": "Flagged SideNotes from a recording, a PDF and two notes collected in the left sidebar, each with its source file",
+      "steps": [
+        "key:Escape",
+        "cmd:file:open|{\"path\":\"Research/Kiosk design brief.md\"}",
+        "side:sideNotes",
+        "close:left",
+        "drag:.sidebar-resizer|500",
+        "wait:1500",
+        "click:sideNotes|.panel-title||left_sidebar",
+        "wait:500"
+      ]
+    },
+    {
+      "name": "codeblock",
+      "alt": "A review note with two sidenotes code blocks: the flagged notes of a PDF and its notes tagged wayfinding, each with its page",
+      "steps": [
+        "key:Escape",
+        "cmd:file:open|{\"path\":\"Research/Kiosk research review.md\"}",
+        "close:",
+        "wait:2500"
+      ]
+    }
+  ]
+}
