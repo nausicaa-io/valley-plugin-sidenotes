@@ -1,5 +1,7 @@
 # SideNotes
 
+## Notes beside any file
+
 Write notes beside a Markdown note, a PDF, a recording or a web page without changing the file, anchored to the line, passage, page or second they are about.
 
 ![A design brief with its SideNotes in the right sidebar: notes on headings, lines and passages, with tags, flags and a checklist](gallery/dark/notes.png)
